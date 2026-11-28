@@ -296,8 +296,27 @@ if(DateSplitted[0]?.length > 4 || !DateSplitted[1]){
     pre_join_array.push(eachNum);
   });
   //console.log(...pre_join_array);return;
-  
+  if(options?.format?.trim()?.toLowerCase() ==="number"){
+    return Number(new Date(...pre_join_array));
+  }
+  else if(options?.format?.trim()?.toLowerCase() ==="iso"){
+    return new Date(...pre_join_array).toISOString();
+  }
+    else if(options?.format?.trim()?.toLowerCase() ==="local"){
+      return new Date(...pre_join_array).toLocaleString();
+    }
+      else if(options?.format?.trim()?.toLowerCase() ==="string"){
+      return new Date(...pre_join_array).toString();
+    }
+        else if(options?.format?.trim()?.toLowerCase() ==="utc"){
+      return new Date(...pre_join_array).toUTCString();
+    }
+          else if(options?.format?.trim()?.toLowerCase() ==="gmt"){
+      return new Date(...pre_join_array).toGMTString();
+    }
+  else{
      return new Date(...pre_join_array);
+  };
 };
 
 
