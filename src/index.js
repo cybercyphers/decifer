@@ -300,7 +300,8 @@ if(DateSplitted[0]?.length > 4 || !DateSplitted[1]){
      return new Date(...pre_join_array);
 };
 
-console.log(destructure_date("2026/11/28/17/22/43",{ splitter: "/"}));
+
+//console.log(destructure_date("2026/11/28/17/22/43",{ splitter: "/"}));
 
 //console.log(new Date("2026",11,28,17,22,43))
 
