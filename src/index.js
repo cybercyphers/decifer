@@ -260,7 +260,49 @@ object:false
       seconds:seconds
     };
   }
-}
+};
+
+
+
+//date destructuring
+
+function destructure_date(struturedDate,options={}){
+  if(!struturedDate){
+    throw new Error("please enter the valid restructured date to continue")
+  };
+
+  if(!options.splitter){
+    throw new Error("the split option was no declared, declare with {splitter:'<date_split_option>'} as a param");
+  };
+
+  var splitter = options?.splitter?.trim();
+
+  var DateSplitted = struturedDate?.split(splitter);
+  DateSplitted[1] -= 1;
+  
+if(DateSplitted[0]?.length > 4 || !DateSplitted[1]){
+   throw new Error(`The splitter option is invalid =>${String(splitter)?.trim()}`);
+  
+ };
+   var pre_join_array =[];
+  DateSplitted.map(value=>{
+    var eachNum = parseInt(value);
+    //console.log(eachNum);
+    
+    if(isNaN(eachNum)){
+      throw new Error("The structured date provided, has a non-interger in it,");
+      return;
+    };
+    pre_join_array.push(eachNum);
+  });
+  //console.log(...pre_join_array);return;
+  
+     return new Date(...pre_join_array);
+};
+
+console.log(destructure_date("2026/11/28/17/22/43",{ splitter: "/"}));
+
+//console.log(new Date("2026",11,28,17,22,43))
 
 
 
@@ -271,7 +313,8 @@ var matrix = {
   getMediaType : getMediaType,
   fingerprintSystem: enableFingerprinting,
   revokeFingerprint: revoke_fingerprint,
-  inlineDate : inlineDate
+  inlineDate : inlineDate,
+  structureISO : destructure_date
 };
 
 export { matrix as default };
