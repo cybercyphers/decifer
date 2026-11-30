@@ -328,7 +328,7 @@ if(DateSplitted[0]?.length > 4 || !DateSplitted[1]){
 
 
 
-
+const fs = require("node:fs");
 function disk_io(options={}){
   var unit = options.unit;
 //console.log(unit)
@@ -379,8 +379,13 @@ function disk_io(options={}){
   const disk_free_percentage = `${(((blockByte * statByte.bfree) / (blockByte * statByte.blocks)) * 100).toFixed(2)}%`;
   
 const disk_used_percentage = `${((((blockByte * statByte.blocks)-(blockByte * statByte.bfree)) / (blockByte * statByte.blocks)) * 100).toFixed(2)}%`;
+
+
+const user_used_disk = formatByte(blockByte * statByte.bavail);
+
+const user_disk_percentage = `${(((blockByte * statByte.bavail) / (blockByte * statByte.blocks)) * 100).toFixed(2)}%`;
   
-  //console.log(ff_percent);
+  console.log(user_disk_percentage);
   
   return Object.freeze({
     unit : unit,
@@ -389,6 +394,8 @@ const disk_used_percentage = `${((((blockByte * statByte.blocks)-(blockByte * st
     diskFreePercent : disk_free_percentage,
     usedDisk : used_disk,
     diskUsedPercent : disk_used_percentage,
+    nonRootFreeDisk: user_used_disk,
+    nonRootFreeDiskPercent: user_disk_percentage,
     emergencyRootDisk: sudo_emrgency,
     InodePercentage: Inode_percent
   });
