@@ -383,7 +383,7 @@ const user_used_disk = formatByte(blockByte * statByte.bavail);
 
 const user_disk_percentage = `${(((blockByte * statByte.bavail) / (blockByte * statByte.blocks)) * 100).toFixed(2)}%`;
   
-  console.log(user_disk_percentage);
+  //console.log(user_disk_percentage);
   
   return Object.freeze({
     unit : unit,
