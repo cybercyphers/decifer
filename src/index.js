@@ -403,6 +403,37 @@ const user_disk_percentage = `${(((blockByte * statByte.bavail) / (blockByte * s
 
 
 
+//free disk rating
+
+function getDiskRatings(){
+  try{
+     var diskObj = diskIO();
+    
+    // console.log(diskObj);return;
+      
+      var diskPercentage = parseInt(diskObj["nonRootFreeDiskPercent"]);
+      
+if(isNaN(diskPercentage)){
+   console.log(`\x1b[1;31mdisk percentage check returned ${diskPercentage} failed this error is serious, are you on a node system system, if not contact support\x1b[0m`);
+    return;
+};
+      
+      var percentageRating = (diskPercentage <= 70) ? "healthy" : (diskPercentage > 70 && diskPercentage <= 80) ? "degraded" : (diskPercentage > 80 && diskPercentage <= 90) ? "unhealthy" : (diskPercentage > 90 && diskPercentage <= 95) ? "critical" : "only God can help";
+      
+      return { 
+          percentage : diskPercentage, 
+          rating: percentageRating
+      };
+      
+   }catch(e){ return {
+    success: false,
+    percentage:null, 
+    rating :"unknown" 
+  }
+            }
+};
+
+
 
 var matrix = {
   loadEntries : load_entries,
@@ -411,7 +442,10 @@ var matrix = {
   revokeFingerprint: revoke_fingerprint,
   inlineDate : inlineDate,
   structureISO : destructure_date,
-  diskIO : disk_io
+  diskIO : disk_io,
+  get diskRating(){
+    return freeDiskRating();
+  }
 };
 
 export { matrix as default };
