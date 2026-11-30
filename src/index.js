@@ -328,13 +328,84 @@ if(DateSplitted[0]?.length > 4 || !DateSplitted[1]){
 
 
 
+
+function disk_io(options={}){
+  var unit = options.unit;
+//console.log(unit)
+  //byte calculation 
+  
+  function formatByte(byte){
+    if(unit?.trim()?.toLowerCase() === "kb"){
+      return (byte / (1024));
+    }
+    else if(unit?.trim()?.toLowerCase() === "mb"){
+      return (byte /(1024 ** 2));
+    }
+    else if(unit?.trim()?.toLowerCase() === "gb"){
+      return (byte / (1024**3));
+    }
+      else if(unit?.trim()?.toLowerCase() === "tb"){
+        return (byte / (1024 ** 4))
+      }
+    else{
+      return { 
+        unit: null, 
+        fallback_byte: byte
+      };
+    }
+  };
+
+  //byte calculation 
+ 
+  var statByte = fs.statfsSync("/");
+  //console.log(statByte);
+  
+  var blockByte = (statByte?.frsize || statByte?.bsize);
+  
+  if(!blockByte){
+    throw new Error("system not identified as node");
+  };
+
+  const total_disk= formatByte(blockByte * statByte.blocks);
+
+  var used_disk = formatByte(blockByte * (statByte.blocks - statByte.bfree));
+  
+  const free_disk= formatByte(blockByte * statByte.bfree)
+
+  const sudo_emrgency = formatByte((statByte.bfree - statByte.bavail) * blockByte);
+
+  const Inode_percent = `${(((statByte.files - statByte.ffree) / (statByte.files)) * 100).toFixed(2)}%`;
+
+  const disk_free_percentage = `${(((blockByte * statByte.bfree) / (blockByte * statByte.blocks)) * 100).toFixed(2)}%`;
+  
+const disk_used_percentage = `${((((blockByte * statByte.blocks)-(blockByte * statByte.bfree)) / (blockByte * statByte.blocks)) * 100).toFixed(2)}%`;
+  
+  //console.log(ff_percent);
+  return {
+    unit : unit,
+    totalDisk: total_disk,
+    freeDisk : free_disk,
+    diskFreePercent : disk_free_percentage,
+    usedDisk : used_disk,
+    diskUsedPercent : disk_used_percentage,
+    emergencyRootDisk: sudo_emrgency,
+    InodePercentage: Inode_percent
+  };
+}
+
+
+
+
+
+
 var matrix = {
   loadEntries : load_entries,
   getMediaType : getMediaType,
   fingerprintSystem: enableFingerprinting,
   revokeFingerprint: revoke_fingerprint,
   inlineDate : inlineDate,
-  structureISO : destructure_date
+  structureISO : destructure_date,
+  diskIO : disk_io
 };
 
 export { matrix as default };
