@@ -436,6 +436,7 @@ if(isNaN(diskPercentage)){
 
 
 var matrix = {
+  [Symbol.toStringTag]: "Decifer Matrix",
   loadEntries : load_entries,
   getMediaType : getMediaType,
   fingerprintSystem: enableFingerprinting,
@@ -447,6 +448,9 @@ var matrix = {
     return getDiskRatings();
   }
 };
+//circular helper 
+
+matrix.default = matrix;
 
 export { matrix as default };
 
