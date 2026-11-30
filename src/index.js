@@ -407,7 +407,7 @@ const user_disk_percentage = `${(((blockByte * statByte.bavail) / (blockByte * s
 
 function getDiskRatings(){
   try{
-     var diskObj = diskIO();
+     var diskObj = disk_io();
     
     // console.log(diskObj);return;
       
