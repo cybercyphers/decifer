@@ -381,7 +381,8 @@ function disk_io(options={}){
 const disk_used_percentage = `${((((blockByte * statByte.blocks)-(blockByte * statByte.bfree)) / (blockByte * statByte.blocks)) * 100).toFixed(2)}%`;
   
   //console.log(ff_percent);
-  return {
+  
+  return Object.freeze({
     unit : unit,
     totalDisk: total_disk,
     freeDisk : free_disk,
@@ -390,7 +391,7 @@ const disk_used_percentage = `${((((blockByte * statByte.blocks)-(blockByte * st
     diskUsedPercent : disk_used_percentage,
     emergencyRootDisk: sudo_emrgency,
     InodePercentage: Inode_percent
-  };
+  });
 }
 
 
