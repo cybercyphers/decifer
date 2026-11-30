@@ -444,7 +444,7 @@ var matrix = {
   structureISO : destructure_date,
   diskIO : disk_io,
   get diskRating(){
-    return freeDiskRating();
+    return getDiskRatings();
   }
 };
 
