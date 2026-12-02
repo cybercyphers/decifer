@@ -382,8 +382,11 @@ const disk_used_percentage = `${((((blockByte * statByte.blocks)-(blockByte * st
 const user_used_disk = formatByte(blockByte * statByte.bavail);
 
 const user_disk_percentage = `${(((blockByte * statByte.bavail) / (blockByte * statByte.blocks)) * 100).toFixed(2)}%`;
-  
-  //console.log(user_disk_percentage);
+
+const inodes_used = (((Number(Inode_percent.split("%")[0]?.trim()) / 100 )) * statByte.files);
+const inodes_free =statByte.files - inodes_used;
+
+
   
   return {
     unit : unit,
@@ -396,7 +399,8 @@ const user_disk_percentage = `${(((blockByte * statByte.bavail) / (blockByte * s
     nonRootFreeDiskPercent: user_disk_percentage,
     emergencyRootDisk: sudo_emrgency,
     inodes: BigInt(statByte.files),
-    InodePercentage: Inode_percent
+    InodePercentage: Inode_percent,
+    InodeUsed : inodes_used,
   };
 }
 
