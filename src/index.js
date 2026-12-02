@@ -385,7 +385,7 @@ const user_disk_percentage = `${(((blockByte * statByte.bavail) / (blockByte * s
   
   //console.log(user_disk_percentage);
   
-  return Object.freeze({
+  return {
     unit : unit,
     totalDisk: total_disk,
     freeDisk : free_disk,
@@ -395,8 +395,9 @@ const user_disk_percentage = `${(((blockByte * statByte.bavail) / (blockByte * s
     nonRootFreeDisk: user_used_disk,
     nonRootFreeDiskPercent: user_disk_percentage,
     emergencyRootDisk: sudo_emrgency,
+    inodes: BigInt(statByte.files),
     InodePercentage: Inode_percent
-  });
+  };
 }
 
 
