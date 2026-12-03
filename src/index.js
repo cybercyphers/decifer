@@ -381,9 +381,9 @@ const user_used_disk = formatByte(blockByte * statByte.bavail);
 
 const user_disk_percentage = `${(((blockByte * statByte.bavail) / (blockByte * statByte.blocks)) * 100).toFixed(2)}%`;
 
-const inodes_used = (((Number(Inode_percent.split("%")[0]?.trim()) / 100 )) * statByte.files);
+const inodes_used = Math.floor(((Number(Inode_percent.split("%")[0]?.trim()) / 100 )) * statByte.files);
   
-const inodes_free =Number(statByte.files) - Number(inodes_used);
+const inodes_free = Math.floor(Number(statByte.files) - Number(inodes_used));
 
 
   
