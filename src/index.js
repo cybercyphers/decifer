@@ -1,7 +1,5 @@
 #!/usr/bin/env node
 
-//@ts-check
-
 //Ready to brainstorm....
 
 //unique system
@@ -385,7 +383,7 @@ const user_disk_percentage = `${(((blockByte * statByte.bavail) / (blockByte * s
 
 const inodes_used = (((Number(Inode_percent.split("%")[0]?.trim()) / 100 )) * statByte.files);
   
-const inodes_free =Number(statByte.files - Number(inodes_used);
+const inodes_free =Number(statByte.files) - Number(inodes_used);
 
 
   
