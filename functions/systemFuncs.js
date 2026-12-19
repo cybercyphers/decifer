@@ -848,7 +848,8 @@ libx264_mp4(filePath,options={}){
         
         var newPath = pre_newPath?.includes(".") ? pre_newPath?.split(".")?.pop() : "";
 
-        var out_filePath = (newPath ? filePath?.replace(newPath,"mp4") : filePath+".mp4");
+        var out_filePath = (newPath ? (filePath?.replace(newPath,"mp4")?.trim()) : (filePath+".mp4")?.trim());
+    
         
         var ffmpeger = await spawn(ffmpeg,
                             [ 
@@ -861,7 +862,10 @@ libx264_mp4(filePath,options={}){
                                 out_filePath
                             ],
                                    { stdio: options?.terminal ? "inherit" : ["pipe","pipe","pipe" ]
-                                  );
+                                   }
+                                       );
+
+        console.log(ffmpeger);
     }catch(e){
          throw new Error({ 
             ok:false,
