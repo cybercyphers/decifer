@@ -830,12 +830,58 @@ var pre_matrix = class matrix {
 };
     //audio reign ends
     
+
+
+
+libx264_mp4(filePath,options={}){
+    try{
+         if(!filePath){
+             throw new Error(`expected a file path but received ${typeof filePath}`);
+         };
+
+     if(!fs.existsSync(String(filePath)?.trim())){
+         throw new Error(`${filePath} does not exist in your directory`);
+     };
+        var filePath2 = String(filePath)?.trim();
+        
+        var pre_newPath = filePath.split(path.sep)?.pop();
+        
+        var newPath = pre_newPath?.includes(".") ? pre_newPath?.split(".")?.pop() : "";
+
+        var out_filePath = (newPath ? filePath?.replace(newPath,"mp4") : filePath+".mp4");
+        
+        var ffmpeger = await spawn(ffmpeg,
+                            [ 
+                                "-i", filePath2,
+                                "-c:v","libx264",
+                                "-c:a", "aac",
+                                "-crf", "23",
+                                "-b:a", "128k",
+                                "-movflags", "faststart",
+                                out_filePath
+                            ],
+                                   { stdio: options?.terminal ? "inherit" : ["pipe","pipe","pipe" ]
+                                  );
+    }catch(e){
+         throw new Error({ 
+            ok:false,
+            reason: (e || null)
+    });
+}
+
+
     
 
     //more func coming with different styles 😊
 
 };
 
+
+
+
+
+
+    //ffmpeg -i input.mkv -c:v libx264 -preset fast -crf 23 -c:a aac -b:a 128k -movflags +faststart output.mp4
 
 
 export { pre_matrix as default, media_type };
